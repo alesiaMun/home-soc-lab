@@ -58,6 +58,9 @@ Successfully restored Splunk functionality and verified log collection.
 
 ![Disk error](screenshots03/disk-space.png)
 
+### Disk Space After Expansion
+
+![Disk space](screenshots03/disk_space_after.png)
 
 ## Verification
 
