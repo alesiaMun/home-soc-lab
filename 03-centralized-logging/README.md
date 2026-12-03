@@ -16,12 +16,35 @@ Implement a centralized logging solution to collect and analyze security events 
 - Installed Splunk Enterprise on Ubuntu Desktop.
 - Configured Splunk to receive data from the Universal Forwarder.
 - Accessed the Splunk Web interface.
+### Splunk Enterprise Status
+  ![Splunk Enterprise status](screenshots03/splunk-enterprise-status.png)
+  
+### Listening Ports
+
+![Splunk listening ports](screenshots03/splunk-listening-ports1.png)
+![Splunk listening ports](screenshots03/splunk-listening-ports2.png)
+
+### Splunk Web Interface
+
+![Splunk Web interface](screenshots03/splunk-web-interface.png)
 
 ## Universal Forwarder Configuration
 
 - Installed Splunk Universal Forwarder on Ubuntu Server.
 - Configured log forwarding to Splunk Enterprise.
 - Verified that SSH authentication events were received successfully.
+
+### Universal Forwarder Status
+
+![Universal Forwarder status](screenshots03/forwarder-status.png)
+
+### Active Forwarding Connection
+
+![Active forwarding connection](screenshots03/forwarder-connection.png)
+
+### Monitored Log Sources
+
+![Monitored log sources](screenshots03/forwarder-monitored-inputs.png)
 
 ## Implementation and Troubleshooting
 
@@ -31,6 +54,11 @@ Extended the virtual disk and resized the Linux partition to provide additional 
 
 Successfully restored Splunk functionality and verified log collection.
 
+### Disk Error
+
+![Disk error](screenshots03/disk-space.png)
+
+
 ## Verification
 
 - Splunk Enterprise service status.
@@ -38,6 +66,13 @@ Successfully restored Splunk functionality and verified log collection.
 - Universal Forwarder service status.
 - Forwarding connection status.
 - SSH authentication events received in Splunk.
+
+### SSH Authentication Events - All events
+
+![SSH authentication events](screenshots03/ssh-events1.png)
+### SSH Authentication Events - Accepted publickey
+
+![SSH authentication events](screenshots03/ssh-events2.png)
 
 ## Future Improvements
 
