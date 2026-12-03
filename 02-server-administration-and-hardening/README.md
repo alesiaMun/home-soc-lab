@@ -16,8 +16,11 @@ Configure and secure an Ubuntu Server for remote administration.
 ### SSH Configuration
 
 - Configured the OpenSSH service.
-- Established a remote connection from Windows.
+  ![SSH service status](screenshots02/ssh-service-status.png)
+- SSH Listening Port.
+  ![SSH listening port](screenshots02/ssh-listening-port.png)  
 - Investigated authentication issues using system logs.
+  ![SSH_authenticationn_error](screenshots02/ssh-authentication-error.png)
 
 ## Server Hardening
 
@@ -27,11 +30,13 @@ Configure and secure an Ubuntu Server for remote administration.
 - Added the public key to the Ubuntu Server.
 - Successfully tested key-based authentication.
 - Password authentication was retained as a fallback.
+  ![SSH connection](screenshots02/ssh-connection.png)
 
 ### Firewall Configuration
 
 - Configured UFW on Ubuntu Server.
 - Configured an SSH allow rule for the lab subnet (192.168.56.0/24).
+  ![UFW firewall rules](screenshots02/ufw-rules.png)
 
 ## Commands Used
 
@@ -43,7 +48,7 @@ Configure and secure an Ubuntu Server for remote administration.
 
 ## Implementation and Troubleshooting
 
-Encountered an SSH authentication issue caused by an invalid username.
+Encountered an SSH authentication issue caused by an invalid password.
 
 Used journalctl to investigate the authentication logs and identify the cause of the issue.
 
