@@ -53,7 +53,64 @@ VirtualBox for both Ubuntu virtual machines.
 - Host-only: allows communication between the
   virtual machines and the Windows host.
 
-  Checked that all devices are in the same network. 
+ Verified that all three devices belong to the same Host-only subnet.
+
+ ## Infrastructure Update – Phase 2
+
+The initial lab infrastructure was extended by adding a second physical device and enabling communication between the physical and virtual networks.
+
+### Physical Network
+
+- ASUS – Windows 11 Pro – Main host
+- DELL – Windows 10 – Remote client
+- Both devices are connected to the same physical router.
+- DHCP reservations were configured for both physical devices.
+
+### Updated Network Configuration
+
+| Device | Interface | IP Address | Assignment |
+|---|---|---|---|
+| ASUS | Wi-Fi | ASUS_IP | DHCP reservation |
+| ASUS | VirtualBox Host-only | 192.168.56.1 | Static |
+| DELL | Wi-Fi | DELL_IP | DHCP reservation |
+| Ubuntu Desktop | Host-only | 192.168.56.102 | Static |
+| Ubuntu Server | Host-only | 192.168.56.101 | Static |
+| Ubuntu Desktop | NAT | DHCP assigned | Dynamic |
+| Ubuntu Server | NAT | DHCP assigned | Dynamic |
+
+### Network Routing
+
+The ASUS host acts as a router between the physical network and the VirtualBox Host-only network.
+
+- IPv4 forwarding enabled on the ASUS host.
+- Persistent static route configured on the DELL laptop.
+- Persistent return routes configured on both Ubuntu virtual machines.
+- Static IPv4 addresses configured on the Host-only interfaces.
+- NAT interfaces retained for Internet access.
+
+### Device Roles
+
+| Device | Role |
+|---|---|
+| ASUS | Virtualization host, IPv4 routing, RDP server |
+| DELL | Remote client and connectivity testing |
+| Ubuntu Desktop | Splunk Enterprise (SIEM) |
+| Ubuntu Server | SSH server and Splunk Universal Forwarder |
+
+### Network Services
+
+| Service | Protocol / Port | Destination |
+|---|---|---|
+| SSH | TCP 22 | Ubuntu Server |
+| RDP | TCP/UDP 3389 | ASUS |
+| Splunk Web | TCP 8000 | Ubuntu Desktop |
+| Splunk Receiving | TCP 9997 | Ubuntu Desktop |
+
+Access to these services is restricted through firewall rules.
+
+For detailed routing configuration, firewall rules and connectivity testing, see [05 – Network Routing and Remote Access](../05-network-routing-and-remote-access/README.md).
+
+Physical network IP addresses have been omitted for privacy reasons.
 
 
 
