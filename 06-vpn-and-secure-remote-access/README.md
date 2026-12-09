@@ -62,7 +62,7 @@ The `SSH_CONNECTION` environment variable was used to confirm that the connectio
 Traffic was captured on both the Host-only and WireGuard interfaces to observe the difference between encapsulated WireGuard traffic and the SSH traffic inside the VPN tunnel.
 
 ![VPN Traffic Analysis](screenshots06/vpn-traffic-analysis1.png)
-![VPN Traffic Analysis](screenshots06/vpn-traffic-analysis2.png)
+![VPN Traffic Analysis](screenshots06/vpn-traffic-analysispng2.png)
 
 ## 5. VPN Gateway and IP Forwarding
 
