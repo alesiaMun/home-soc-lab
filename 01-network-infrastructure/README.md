@@ -112,6 +112,40 @@ For detailed routing configuration, firewall rules and connectivity testing, see
 
 Physical network IP addresses have been omitted for privacy reasons.
 
+## Infrastructure Update – Phase 3
+
+### VPN Network Integration
+
+The existing infrastructure was extended with a WireGuard remote access VPN.
+
+A dedicated VPN subnet was introduced to provide controlled access to selected services within the virtual environment.
+
+| Network | Subnet | Purpose |
+|---|---|---|
+| Physical LAN | Private LAN | Physical device communication |
+| VirtualBox NAT | 10.0.2.0/24 | Virtual machine internet access |
+| VirtualBox Host-only | 192.168.56.0/24 | Internal lab communication |
+| WireGuard VPN | 10.10.10.0/24 | Secure remote access |
+
+### Updated Device Roles
+
+| Device | Role | Host-only IP | VPN IP |
+|---|---|---|---|
+| ASUS | Physical Host / Router | 192.168.56.1 | N/A |
+| Ubuntu Server | SSH Server / Log Source / VPN Gateway | 192.168.56.101 | 10.10.10.1 |
+| Ubuntu Desktop | Splunk Enterprise Server | 192.168.56.102 | N/A |
+| DELL | Physical Remote Access Client | N/A | 10.10.10.2 |
+
+### VPN Routing and Access Control
+
+Ubuntu Server now provides controlled routing between the WireGuard VPN and the Host-only network.
+
+Persistent routes and restrictive firewall rules allow the VPN client to access SSH and Splunk Web without exposing the VPN service to the internet.
+
+Split tunneling ensures that only selected destinations are routed through WireGuard.
+
+For implementation details, see [06 – VPN and Secure Remote Access](../06-vpn-and-secure-remote-access).
+
 
 
 
