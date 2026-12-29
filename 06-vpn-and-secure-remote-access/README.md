@@ -108,7 +108,6 @@ Routing, IP forwarding and firewall configurations were made persistent.
 
 VPN connectivity and service availability were successfully tested after restarting Ubuntu Server.
 
-![WireGuard Boot Start](screenshots06/wireguard-boot-start.png)
 
 ## 9. Security Considerations
 
